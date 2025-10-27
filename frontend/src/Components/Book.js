@@ -17,13 +17,13 @@ export default function Book(prop) {
     starting_point: "",
     ending_point: "",
   });
-  const [cab, setCab] = useState("");
+  const [cab, setCab] = useState({ cabType: "" });
   const changeHandler = (e) => {
     SetData({ ...data, [e.target.name]: e.target.value });
   };
 
   const selectCab = (cabType) => {
-    setCab({ ...cab, cabType });
+    setCab({ cabType });
   };
 
   // console.log(cab.cabType==="Auto");
@@ -121,9 +121,7 @@ export default function Book(prop) {
             </div>
 
             <div className="book_container">
-              <a href="/book">
-                <button className="submit , button">Book Now</button>
-              </a>
+              <button className="submit button" type="submit">Book Now</button>
             </div>
           </form>
         </div>

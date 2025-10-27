@@ -1,36 +1,49 @@
-import React from "react"
 import '../App.css';
-import logo from "./image/logo.png"
-import { useNavigate  } from "react-router";
-// import IsAuthenticated from "./Components/Login";
+import logo from "./image/logo.png";
+//import { useNavigate } from "react-router-dom";
 
+export default function Header({ authenticate }) {
+  //const navigate = useNavigate();
 
-export default function Header(props){
-    const navigate = useNavigate();
-    function logoutUser() {
-        localStorage.clear();
-        window.location.reload();
-        navigate("/");
-    }
-    
+  function logoutUser() {
+    localStorage.clear();
+    window.location.reload();
+  }
 
-    return(
-        <div className="header">
-            <div className="logo">
-               <a href="/"><img src={logo}/></a> 
-            </div>
-            <div>
-                <ul className="menu">
-                <li>About us</li>
-                <li>Service</li>
-                <li>Steps</li>
-                <li><a href="/book">Book Now</a></li>
-                {!props.authenticate ? <li><a href="/login"><button>Login</button></a></li>
-                :<li><a href="#"><button onClick={logoutUser}>Logout</button></a></li>}
-                
-                
-                </ul>
-            </div>
-        </div>
-    )
+  return (
+    <div className='header'>
+    <header className="header-container">
+      {/* Logo */}
+      <div className="logo">
+        <a href="/">
+          <img src={logo} alt="Cab Booking Application Logo" />
+        </a>
+      </div>
+
+      {/* Navigation Menu */}
+      <nav className="nav" aria-label="Main navigation">
+        <ul className="menu">
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/service">Service</a></li>
+          <li><a href="/steps">Steps</a></li>
+          <li><a href="/book">Book Now</a></li>
+          {/* Conditional Login/Logout */}
+          {!authenticate ? (
+            <li>
+              <a href="/login">
+                <button className="button-login">Login</button>
+              </a>
+            </li>
+          ) : (
+            <li>
+              <button className="button" onClick={logoutUser}>
+                Logout
+              </button>
+            </li>
+          )}
+        </ul>
+      </nav>
+    </header>
+    </div>
+  );
 }

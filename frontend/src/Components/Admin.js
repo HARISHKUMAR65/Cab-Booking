@@ -17,9 +17,19 @@ export default function Admin() {
   });
   const [Userdata , setUserdata] = useState([])
   useEffect(()=>{
-    axios.get(baseurl).then((response)=>{
+    const controller = new AbortController();
+    axios.get(baseurl, { signal: controller.signal })
+      .then((response)=>{
         setUserdata(response.data._embedded.users)
-    })
+      })
+      .catch((error) => {
+        if (!axios.isCancel(error)) {
+          console.error('Error fetching users:', error);
+          setUserdata([]);
+        }
+      });
+    
+    return () => controller.abort();
 },[])
 
   const changeHandler = (e) => {

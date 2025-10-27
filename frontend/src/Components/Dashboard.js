@@ -33,20 +33,28 @@ export default function Dashboard() {
     function onApprove() {
       axios.put(`http://localhost:8080/api/book_req/approve/${item.id}`).then((response) => {
         console.log(response);
+        setBookData((prev) =>
+          prev.map((b) =>
+            b.id === item.id ? { ...b, booking_status: "Approved" } : b
+          )
+        );
       });
-      window.location.reload();
     }
     function onReject() {
       axios.put(`http://localhost:8080/api/book_req/reject/${item.id}`).then((response) => {
         console.log(response);
+        setBookData((prev) =>
+          prev.map((b) =>
+            b.id === item.id ? { ...b, booking_status: "Rejected" } : b
+          )
+        );
       });
-      window.location.reload();
     }
     function onDelete() {
-      axios.delete  (`http://localhost:8080/api/book_req/${item.id}`).then((response) => {
+      axios.delete(`http://localhost:8080/api/book_req/${item.id}`).then((response) => {
         console.log(response);
+        setBookData((prev) => prev.filter((b) => b.id !== item.id));
       });
-      window.location.reload();
     }
     return (
       <tr className="admin_row" key={item.id}>

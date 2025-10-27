@@ -12,7 +12,7 @@ import Admin from "./Components/Admin";
 import Dashboard from "./Components/Dashboard";
 
 function App() {
-  const authenticate = localStorage.getItem("authenticate");
+ const authenticate = localStorage.getItem("authenticate");
   const user = JSON.parse(localStorage.getItem("user"));
   const id = JSON.parse(localStorage.getItem("id"));
   console.log(user);
@@ -30,6 +30,7 @@ function App() {
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/signUp" element={<LoginSignUp />} />
           <Route exact path="/admin" element={<Admin />} />
+          
 
           <Route path="*" element={<navigate to="/" />} />
 

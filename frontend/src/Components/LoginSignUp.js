@@ -75,7 +75,7 @@ export default function LoginSignUp() {
           <div className="input">
             {/* <p>Password</p> */}
             <input
-              type="Integer"
+              type="tel"
               placeholder="Phone Number"
               name="phone"
               value={data.phone}

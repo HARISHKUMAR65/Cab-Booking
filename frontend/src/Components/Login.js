@@ -15,7 +15,14 @@ export default function Login() {
   const [Userdata, setUserdata] = useState([]);
   useEffect(() => {
     axios.get(baseurl).then((response) => {
-      setUserdata(response.data._embedded.users);
+      if (response.data && response.data._embedded && response.data._embedded.users) {
+        setUserdata(response.data._embedded.users);
+      } else {
+        setUserdata([]);
+      }
+    }).catch((error) => {
+      console.error("Error fetching users:", error);
+      setUserdata([]);
     });
   }, []);
 
@@ -77,7 +84,7 @@ export default function Login() {
           </div>
         </form>
             <h2>
-              If you are new user <a href="/signUp">Sign Up</a>
+              New User <a href="/signUp">Sign Up</a>
             </h2>
       </div>
     </div>
